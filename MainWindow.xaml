@@ -1,0 +1,58 @@
+﻿<Window x:Class="FinancialGoalsApp.MainWindow"
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+Title="Калькулятор финансовых целей" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Name="btnAdd" Click="btnAdd_Click" Margin="0,0,10,0">Добавить цель</Button>
+            <Button Name="btnEditProgress" Click="btnEditProgress_Click" Margin="0,0,10,0">Редактировать прогресс</Button>
+            <Button Name="btnSaveJson" Click="btnSaveJson_Click" Margin="0,0,10,0">Сохранить в JSON</Button>
+            <Button Name="btnLoadJson" Click="btnLoadJson_Click" Margin="0,0,10,0">Загрузить из JSON</Button>
+
+
+            <TextBox Name="txtFilter" Width="200" Margin="20,0,0,0" />
+            <Button Content="Применить фильтр" Click="btnApplyFilter_Click" Margin="5,0,0,0" />
+            <ComboBox Name="cbSort" Width="160" Margin="20,0,0,0" SelectionChanged="cbSort_SelectionChanged">
+                <ComboBoxItem Content="Сортировать: Без"/>
+                <ComboBoxItem Content="По дате (Deadline)"/>
+                <ComboBoxItem Content="По прогрессу"/>
+            </ComboBox>
+        </StackPanel>
+
+
+        <DataGrid Name="dgGoals" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*" />
+                <DataGridTextColumn Header="Цель" Binding="{Binding TargetAmount}" Width="120" />
+                <DataGridTextColumn Header="Накоплено" Binding="{Binding CurrentAmount}" Width="120" />
+                <DataGridTextColumn Header="Прогресс" Binding="{Binding ProgressPercent}" Width="100" />
+                <DataGridTemplateColumn Header="График" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ProgressBar Minimum="0"
+                         Maximum="100"
+                         Value="{Binding ProgressPercentValue, Mode=OneWay}"
+                         Height="16"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Крайний срок" Binding="{Binding Deadline, StringFormat=d}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+        <StatusBar Grid.Row="2" VerticalAlignment="Bottom">
+            <StatusBarItem>
+                <TextBlock Name="tbStatus">Готово</TextBlock>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

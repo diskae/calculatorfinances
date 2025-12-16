@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="FinanceGoalsDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Goals">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TargetAmount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CurrentAmount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Deadline" Type="DateTime" Precision="0" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+  </EntityType>
+  <EntityContainer Name="FinanceGoalsDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Goals" EntityType="Self.Goals" />
+  </EntityContainer>
+</Schema>

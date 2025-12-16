@@ -1,0 +1,38 @@
+﻿<Window x:Class="FinancialGoalsApp.AddEditGoalWindow"
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+Title="Добавить / Редактировать цель" Height="300" Width="400">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+
+        <StackPanel>
+            <Label>Название</Label>
+            <TextBox Name="txtTitle" />
+
+
+            <Label>Целевая сумма</Label>
+            <TextBox Name="txtTarget" />
+
+
+            <Label>Текущая сумма</Label>
+            <TextBox Name="txtCurrent" />
+
+
+            <Label>Крайний срок</Label>
+            <DatePicker Name="dpDeadline" />
+
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                <Button Name="btnOk" Click="btnOk_Click" Width="80">OK</Button>
+                <Button Name="btnCancel" Click="btnCancel_Click" Width="80" Margin="8,0,0,0">Отмена</Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

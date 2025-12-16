@@ -1,0 +1,29 @@
+[
+  {
+    "Id": 8,
+    "Title": "Поездка в Европу",
+    "TargetAmount": 2000.00,
+    "CurrentAmount": 500.00,
+    "Deadline": "2026-06-01T00:00:00",
+    "CreatedAt": "0001-01-01T00:00:00",
+    "ProgressPercent": "25%"
+  },
+  {
+    "Id": 9,
+    "Title": "Новая машина",
+    "TargetAmount": 15000.00,
+    "CurrentAmount": 4500.00,
+    "Deadline": "2028-01-01T00:00:00",
+    "CreatedAt": "0001-01-01T00:00:00",
+    "ProgressPercent": "30%"
+  },
+  {
+    "Id": 10,
+    "Title": "Накопления на обучение",
+    "TargetAmount": 5000.00,
+    "CurrentAmount": 1200.00,
+    "Deadline": "2027-09-01T00:00:00",
+    "CreatedAt": "0001-01-01T00:00:00",
+    "ProgressPercent": "24%"
+  }
+]
